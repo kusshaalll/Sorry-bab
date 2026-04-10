@@ -1,0 +1,35 @@
+let texts = [
+    "i'm really sorry da baby girl",
+    "i promise i'll better for you ",
+    "you mean so much to me da sweetheart",
+    "you are my cutie pie",
+    "stay with me da baby, i really cant imagine a day without you in it.❤️"
+];
+
+let index = 0;
+let i = 0;
+let currentText = "";
+let letter = "";
+
+function typeEffect() {
+    if (i < texts[index].length) {
+        letter += texts[index].charAt(i);
+        document.getElementById("text").innerHTML = letter;
+        i++;
+        setTimeout(typeEffect, 50);
+    }
+}
+
+function nextText() {
+    index++;
+    if (index < texts.length) {
+        i = 0;
+        letter = "";
+        typeEffect();
+    } else {
+        document.getElementById("nextBtn").style.display = "none";
+        document.getElementById("music").play();
+    }
+}
+
+typeEffect();
